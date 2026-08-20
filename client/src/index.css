@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   GLOBAL STYLES
+   ============================================================================ */
+
+* {
+  @apply transition-colors duration-200;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-dark-50 text-dark-900 antialiased;
+  font-feature-settings: "rounding" 1;
+}
+
+/* ============================================================================
+   TYPOGRAPHY
+   ============================================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-bold leading-tight;
+}
+
+h1 {
+  @apply text-4xl;
+}
+
+h2 {
+  @apply text-3xl;
+}
+
+h3 {
+  @apply text-2xl;
+}
+
+h4 {
+  @apply text-xl;
+}
+
+h5 {
+  @apply text-lg;
+}
+
+p {
+  @apply text-base leading-relaxed;
+}
+
+a {
+  @apply text-primary-600 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded;
+}
+
+/* ============================================================================
+   FORM ELEMENTS
+   ============================================================================ */
+
+input, textarea, select {
+  @apply rounded-lg border border-dark-200 bg-white px-4 py-2 text-dark-900;
+  @apply focus:border-primary-500 focus:ring-2 focus:ring-primary-100;
+  @apply disabled:bg-dark-100 disabled:text-dark-400 disabled:cursor-not-allowed;
+}
+
+input::placeholder, textarea::placeholder {
+  @apply text-dark-400;
+}
+
+button {
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg font-medium;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* ============================================================================
+   SCROLLBAR
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-300 rounded-full hover:bg-dark-400;
+}
+
+/* ============================================================================
+   GLASSMORPHISM
+   ============================================================================ */
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-glass;
+}
+
+.glass-dark {
+  @apply bg-dark-900/10 backdrop-blur-md border border-dark-900/20 rounded-glass;
+}
+
+/* ============================================================================
+   GRADIENT BACKGROUNDS
+   ============================================================================ */
+
+.bg-gradient-primary {
+  @apply bg-gradient-to-br from-primary-500 to-primary-700;
+}
+
+.bg-gradient-secondary {
+  @apply bg-gradient-to-br from-secondary-400 to-secondary-600;
+}
+
+.bg-gradient-accent {
+  @apply bg-gradient-to-br from-accent-400 to-accent-600;
+}
+
+.bg-gradient-weather {
+  @apply bg-gradient-to-br from-blue-400 via-blue-500 to-indigo-600;
+}
+
+/* ============================================================================
+   SHADOWS & EFFECTS
+   ============================================================================ */
+
+.shadow-card {
+  @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+}
+
+/* ============================================================================
+   LOADING & SKELETON
+   ============================================================================ */
+
+.skeleton {
+  @apply bg-dark-200 animate-pulse rounded-lg;
+}
+
+.skeleton-text {
+  @apply skeleton h-4 w-3/4;
+}
+
+.skeleton-avatar {
+  @apply skeleton w-12 h-12 rounded-full;
+}
+
+.skeleton-card {
+  @apply skeleton h-64 w-full rounded-lg;
+}
+
+.spinner {
+  @apply border-4 border-dark-200 border-t-primary-600 rounded-full;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================================
+   UTILITIES
+   ============================================================================ */
+
+.truncate-lines-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.truncate-lines-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.backdrop-blur-light {
+  @apply backdrop-blur-sm bg-white/5;
+}
+
+.backdrop-blur-dark {
+  @apply backdrop-blur-sm bg-dark-900/5;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 640px) {
+  h1 {
+    @apply text-3xl;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
+  h3 {
+    @apply text-xl;
+  }
+}
+
+/* ============================================================================
+   DARK MODE (Optional - can be enabled later)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    @apply bg-dark-900 text-dark-50;
+  }
+
+  input, textarea, select {
+    @apply bg-dark-800 text-dark-50 border-dark-700;
+  }
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+  * {
+    @apply !transition-none !animate-none;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+}
